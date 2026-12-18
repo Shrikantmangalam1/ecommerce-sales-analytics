@@ -82,7 +82,7 @@ The design decisions and checks behind the schema are written up in [`DATA_MODEL
 
 ### Step 1: Model the data
 
-Connected Power BI directly to the PostgreSQL database and imported the star schema tables, then added a date table (`dim_date`, 2011 to 2014) and created the relationships. CSV exports of the four tables are in [`Powerbi Tables/`](ecommerce-sales-analytics/Power_bi_task).
+Connected Power BI directly to the PostgreSQL database and imported the star schema tables, then added a date table (`dim_date`, 2011 to 2014) and created the relationships. CSV exports of the four tables are in [`Powerbi Tables/`](ecommerce-sales-analytics/Power_bi_task/Powerbi%20Tables.zip).
 
 ![Power BI data model](ecommerce-sales-analytics/Power_bi_task/Data%20Model.png)
 
