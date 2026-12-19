@@ -111,22 +111,22 @@ File: [`Internship_dashboard.pbix`](ecommerce-sales-analytics/Power_bi_task/Inte
 
 ## Investigation: why do sales drop at the start of each quarter?
 
-Sales fell from the previous month in all 15 comparable quarter-start months (January, April, July and October), by about 30% overall. Across the four years, the first month of a quarter holds about 26% of sales, the second 34% and the third 40%, so sales build up through each quarter and then reset.
+Sales rise through each quarter, peak in its last month and fall back in the first month of the next. The last month of a quarter holds about 40% of all sales (an even spread would give 33.3%) and is the highest month in 14 of 16 quarters. Sales fall every year in January, April, July and October, and also in February.
 
-The investigation was done in SQL: [`Sales_drop/drop.sql`](ecommerce-sales-analytics/Sales_drop/drop.sql). Each query tests one possible explanation by comparing the first, second and third month of a quarter.
-Detailed explanation: [Why Do Sales Drop at the Start of Each Quarter: A Hypothesis-Testing Report](ecommerce-sales-analytics/Sales_drop/Why%20Do%20Sales%20Drop%20at%20the%20Start%20of%20Each%20Quarter%20A%20Hypothesis-Testing%20Report.docx)
+The investigation was done in SQL: [`Sales_drop/drop.sql`](ecommerce-sales-analytics/Sales_drop/drop.sql). The full write-up is in [Why Do Sales Drop at the Start of Each Quarter: A Hypothesis-Testing Report](ecommerce-sales-analytics/Sales_drop/Why%20Do%20Sales%20Drop%20at%20the%20Start%20of%20Each%20Quarter%20A%20Hypothesis-Testing%20Report.docx).
 
-| Hypothesis | What was checked | Result | Verdict |
-|---|---|---|---|
-| Orders are smaller | Average sales per order, and per line | About $496, $495 and $484 per order, and $247, $248 and $245 per line | Not supported |
-| Discounts are lower or rarer | Average discount, share of discounted lines | 14.5%, 14.1%, 14.4% and 43.9%, 43.1%, 43.5% | Not supported |
-| One category causes it | Share of category sales in the third month | Furniture 41.3%, Office Supplies 39.5%, Technology 39.2% | Not supported |
-| One segment causes it | Share of order lines in the third month | 40.7%, 39.7% and 39.9% | Not supported |
-| One region causes it | Share of region sales in the third month | Ranges from 34% (North Asia) to 44% (West) | Varies, but every region has the pattern |
-| Orders bunch late in the month | Share of order lines after day 21 | 33.7% in quarter-end months, 34.7% in others | Not supported |
-| Fewer orders or customers | Orders and active customers by month | Both fall together with sales; the third month has about 20,600 order lines against about 13,300 in the first | Supported |
+**What changes: orders or order value?** From June to July, orders fell by 38% to 47% in every year and active customers by 28% to 38%, while sales per order stayed roughly flat (between -6% and +7%). The swing comes from the number of orders and customers, not from the value of each order.
 
-**Conclusion:** the drop comes from the **number of orders and active customers**, not from smaller orders, discounts, category, segment or late-month timing. The data does not show why fewer orders arrive at the start of each quarter. Information outside this dataset, such as sales targets, budget cycles or campaigns, would be the next thing to examine. These are descriptive comparisons, not formal statistical tests.
+**Four hypotheses were then tested:**
+
+| # | Hypothesis | Test | Result | Verdict |
+|---|---|---|---|---|
+| 1 | Discounts are heavier in the last month of the quarter | Average discount by month in quarter, per year | Between 13.8% and 15.0% in every year | Not supported |
+| 2 | One category or region drives the peak | Share of sales in quarter-end months, against the 40% baseline | Categories 39.2% to 41.3%; regions 34.3% (North Asia) to 44.0% (West); all above 33.3% | Not supported |
+| 3 | One customer segment drives the peak | Share of order lines in quarter-end months | 40.7%, 39.7% and 39.9%, against 40.2% overall | Not supported |
+| 4 | Orders rush into the last days of the month | Share of order lines on day 21 or later | 33.7% in quarter-end months, 34.7% in others | Not supported |
+
+**Conclusion:** the quarterly rhythm is business-wide. It appears in every category, region and segment, with no late-month rush, and the cause is not visible in this dataset. The checks are observational and compare sizes and consistency, not formal significance tests. The next step is to ask whether sales targets, incentives, customer budget cycles or campaign calendars line up with the peaks.
 
 ---
 
