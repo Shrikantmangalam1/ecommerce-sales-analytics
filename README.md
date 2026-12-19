@@ -139,7 +139,7 @@ Excel/             workbook (zipped) and Task 2 and 3 screenshots
 SQL/               staging, dimension, fact and analysis scripts
 Power BI/          dashboard file and page screenshots
 Powerbi Tables/    CSV exports of the star schema tables (zipped)
-Reports/           data modeling and SQL reports
+Reports/           data modeling, SQL reports and why do sales drop
 ```
 
 ## Notes
