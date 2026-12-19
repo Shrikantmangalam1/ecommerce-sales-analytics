@@ -114,7 +114,7 @@ File: [`Internship_dashboard.pbix`](ecommerce-sales-analytics/Power_bi_task/Inte
 Sales fell from the previous month in all 15 comparable quarter-start months (January, April, July and October), by about 30% overall. Across the four years, the first month of a quarter holds about 26% of sales, the second 34% and the third 40%, so sales build up through each quarter and then reset.
 
 The investigation was done in SQL: [`Sales_drop/drop.sql`](ecommerce-sales-analytics/Sales_drop/drop.sql). Each query tests one possible explanation by comparing the first, second and third month of a quarter.
-Detail explanation is in the [`Sales_drop/Why Do Sales Drop at the Start of Each Quarter A Hypothesis-Testing Report.docx`](ecommerce-sales-analytics/Sales_drop/Why Do Sales Drop at the Start of Each Quarter A Hypothesis-Testing Report.docx)
+Detailed explanation: [Why Do Sales Drop at the Start of Each Quarter: A Hypothesis-Testing Report](ecommerce-sales-analytics/Sales_drop/Why%20Do%20Sales%20Drop%20at%20the%20Start%20of%20Each%20Quarter%20A%20Hypothesis-Testing%20Report.docx)
 
 | Hypothesis | What was checked | Result | Verdict |
 |---|---|---|---|
